@@ -114,43 +114,6 @@ document.addEventListener('keydown', (e) => {
 
 /* ---------------------------------- 登录 ---------------------------------- */
 
-let loginMode = 'employee';
-
-function setLoginMode(mode) {
-  loginMode = mode;
-  $$('#login-tabs .seg').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
-  const isAdmin = mode === 'admin';
-  const isRegister = mode === 'register';
-  $('#login-form').hidden = isRegister;
-  $('#register-form').hidden = !isRegister;
-  $('#password-label').textContent = isAdmin ? '管理员密码' : '密码';
-  $('#login-password').placeholder = isAdmin ? '请输入管理员密码' : '初始密码为手机号后 6 位';
-  $('#login-title').textContent = isRegister ? '注册账号' : isAdmin ? '管理员登录' : '成员登录';
-  $('#login-sub').textContent = isRegister
-    ? '自行设置密码，注册后默认为最低等级，等级由管理员调整'
-    : isAdmin
-      ? '请使用管理手机号与密码登录'
-      : '手机号 + 密码登录，首次登录需修改初始密码';
-  $('#login-submit').textContent = isAdmin ? '登录管理后台' : '进入平台';
-  $('#login-error').hidden = true;
-  $('#reg-error').hidden = true;
-}
-
-$('#login-tabs').addEventListener('click', (e) => {
-  const btn = e.target.closest('.seg');
-  if (btn) setLoginMode(btn.dataset.mode);
-});
-
-$$('.demo-row').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    if (btn.dataset.mode === 'admin') setLoginMode('admin');
-    else setLoginMode('employee');
-    $('#login-phone').value = btn.dataset.fill;
-    $('#login-password').value = btn.dataset.pwd || '';
-    $('#login-password').focus();
-  });
-});
-
 $('#login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const phone = $('#login-phone').value.trim();
@@ -163,8 +126,8 @@ $('#login-form').addEventListener('submit', async (e) => {
     errBox.hidden = false;
     return;
   }
-  if (!password) {
-    errBox.textContent = '请输入密码（初始密码为手机号后 6 位）';
+  if (password.length < 6) {
+    errBox.textContent = '密码至少 6 位';
     errBox.hidden = false;
     return;
   }
@@ -180,6 +143,9 @@ $('#login-form').addEventListener('submit', async (e) => {
     state.levels = data.levels || [];
     loadReadSet();
     enterApp();
+    if (data.created) {
+      toast('已自动创建账号，等级默认为 ' + (data.user.levelName || data.user.level), 'success');
+    }
     if (data.user.mustChangePassword) {
       openPasswordModal({ forced: true });
     } else {
@@ -190,58 +156,7 @@ $('#login-form').addEventListener('submit', async (e) => {
     errBox.hidden = false;
   } finally {
     submit.disabled = false;
-    submit.textContent = loginMode === 'admin' ? '登录管理后台' : '进入平台';
-  }
-});
-
-$('#register-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const name = $('#reg-name').value.trim();
-  const phone = $('#reg-phone').value.trim();
-  const password = $('#reg-password').value;
-  const confirm = $('#reg-password2').value;
-  const errBox = $('#reg-error');
-  const submit = $('#register-submit');
-
-  if (name.length < 2) {
-    errBox.textContent = '请填写姓名（至少 2 个字）';
-    errBox.hidden = false;
-    return;
-  }
-  if (!/^1\d{10}$/.test(phone)) {
-    errBox.textContent = '请输入正确的 11 位手机号';
-    errBox.hidden = false;
-    return;
-  }
-  if (password.length < 6) {
-    errBox.textContent = '密码至少 6 位';
-    errBox.hidden = false;
-    return;
-  }
-  if (password !== confirm) {
-    errBox.textContent = '两次输入的密码不一致';
-    errBox.hidden = false;
-    return;
-  }
-
-  submit.disabled = true;
-  submit.textContent = '正在注册…';
-  errBox.hidden = true;
-  try {
-    const data = await api('/api/register', { method: 'POST', body: { name, phone, password } });
-    state.token = data.token;
-    localStorage.setItem('sp_token', data.token);
-    state.me = data.user;
-    state.levels = data.levels || [];
-    loadReadSet();
-    enterApp();
-    toast('注册成功，等级由管理员分配', 'success');
-  } catch (err) {
-    errBox.textContent = err.message;
-    errBox.hidden = false;
-  } finally {
-    submit.disabled = false;
-    submit.textContent = '注册并进入';
+    submit.textContent = '登录';
   }
 });
 
@@ -266,7 +181,7 @@ function exitToLogin(message) {
   $('#app-view').hidden = true;
   $('#login-view').hidden = false;
   $('#login-password').value = '';
-  setLoginMode('employee');
+  $('#login-error').hidden = true;
   if (message) {
     const box = $('#login-error');
     box.textContent = message;
@@ -353,14 +268,15 @@ function fillLevelFilter() {
 
 function enterApp() {
   const me = state.me;
+  const isAdmin = me.role === 'admin' || !!me.isAdmin;
   fillLevelFilter();
   $('#login-view').hidden = true;
   $('#app-view').hidden = false;
   $('#user-name').textContent = me.name;
   $('#user-avatar').textContent = me.name.slice(-1);
-  $('#user-sub').textContent = me.role === 'admin' ? me.phone : me.phone.slice(0, 3) + '****' + me.phone.slice(-4);
+  $('#user-sub').textContent = me.phone.slice(0, 3) + '****' + me.phone.slice(-4);
 
-  if (me.role === 'admin') {
+  if (isAdmin) {
     $('#role-chip').textContent = '管理员';
     $('#role-chip').hidden = false;
     $('#member-view').hidden = true;
@@ -632,13 +548,14 @@ function renderUsers() {
   }
   tbody.innerHTML = list.map((u) => `
     <tr data-id="${u.id}">
-      <td class="td-name">${esc(u.name)}${u.mustChangePassword ? ' <span class="tag-pending">待改密</span>' : ''}</td>
+      <td class="td-name">${esc(u.name)}${u.isAdmin ? ' <span class="tag-admin">管理员</span>' : ''}${u.mustChangePassword ? ' <span class="tag-pending">待改密</span>' : ''}</td>
       <td class="mono">${esc(u.phone)}</td>
       <td><span class="level-tag" data-level="${u.level}">${esc(u.levelName)}</span></td>
       <td>${esc(u.dept || '未分组')}</td>
       <td>
         <div class="td-actions">
           <button class="btn btn-ghost btn-sm" data-act="edit" type="button">编辑</button>
+          <button class="btn btn-ghost btn-sm" data-act="admin" type="button">${u.isAdmin ? '取消管理员' : '设为管理员'}</button>
           <button class="btn btn-ghost btn-sm" data-act="reset" type="button">重置密码</button>
           <button class="btn btn-danger-ghost" data-act="del" type="button">移除</button>
         </div>
@@ -664,6 +581,22 @@ $('#user-tbody').addEventListener('click', async (e) => {
   if (!user) return;
 
   if (btn.dataset.act === 'edit') { openUserModal(user); return; }
+
+  if (btn.dataset.act === 'admin') {
+    const next = !user.isAdmin;
+    const tip = next
+      ? `确定把「${user.name}」设为管理员吗？对方将能发布消息、管理成员与等级。`
+      : `确定取消「${user.name}」的管理员权限吗？`;
+    if (!confirm(tip)) return;
+    try {
+      const data = await api('/api/users/' + user.id, { method: 'PUT', body: { isAdmin: next } });
+      const idx = state.users.findIndex((u) => u.id === user.id);
+      if (idx > -1) state.users[idx] = data.user;
+      renderUsers();
+      toast(next ? '已设为管理员' : '已取消管理员权限', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+    return;
+  }
 
   if (btn.dataset.act === 'reset') {
     if (!confirm(`确定重置「${user.name}」的密码为手机号后 6 位吗？对方现有登录会失效。`)) return;
@@ -836,7 +769,7 @@ $$('.nav-item').forEach((btn) => {
 /* ---------------------------------- 启动 ---------------------------------- */
 
 (function boot() {
-  if (!state.token) { setLoginMode('employee'); return; }
+  if (!state.token) return;
 
   api('/api/me')
     .then((data) => {
