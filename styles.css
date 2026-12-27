@@ -194,28 +194,69 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 .login-brand {
   position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   padding: 48px 56px;
-  color: #e8e9ff;
+  color: #e9ecf4;
   background:
-    radial-gradient(900px 520px at 88% 8%, rgba(99, 102, 241, .42), transparent 62%),
-    radial-gradient(680px 480px at 8% 92%, rgba(14, 165, 233, .26), transparent 60%),
-    linear-gradient(145deg, #14162e 0%, #1d1b47 52%, #241f56 100%);
+    radial-gradient(760px 520px at 24% 16%, rgba(255, 74, 74, .18), transparent 62%),
+    radial-gradient(680px 520px at 82% 86%, rgba(56, 189, 248, .10), transparent 60%),
+    linear-gradient(160deg, #090b10 0%, #10131c 48%, #080a0e 100%);
   overflow: hidden;
+}
+.login-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(circle at 50% 46%, #000 0%, transparent 74%);
+  pointer-events: none;
 }
 .login-brand::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-  background-size: 46px 46px;
-  mask-image: radial-gradient(circle at 30% 30%, #000 0%, transparent 72%);
+  background: radial-gradient(circle at 50% 52%, transparent 44%, rgba(0,0,0,.62) 100%);
   pointer-events: none;
 }
 
-.brand-mark { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.brand-radar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(80%, 640px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  opacity: .75;
+  pointer-events: none;
+}
+
+.brand-core { position: relative; z-index: 1; text-align: center; }
+.brand-emblem {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 24px;
+  filter: drop-shadow(0 20px 36px rgba(255, 58, 58, .3));
+}
+.brand-emblem svg { display: block; width: 100%; height: 100%; }
+.brand-core h1 {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: #fff;
+}
+.brand-tag {
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .42em;
+  text-indent: .42em;
+  color: rgba(255,255,255,.42);
+}
+
 .brand-logo {
   display: inline-flex;
   align-items: center;
@@ -229,29 +270,6 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
   font-size: 17px;
 }
 .brand-logo.small { width: 30px; height: 30px; border-radius: 8px; font-size: 14px; }
-.brand-name { font-weight: 700; letter-spacing: .3px; font-size: 15px; }
-
-.brand-copy { position: relative; z-index: 1; max-width: 460px; }
-.brand-copy h1 { font-size: 38px; line-height: 1.32; letter-spacing: -.5px; font-weight: 700; color: #fff; }
-.brand-copy p { margin-top: 18px; color: #b9bce0; font-size: 15px; line-height: 1.8; }
-
-.brand-points { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 14px; }
-.brand-points li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #d3d5ef; }
-.tick {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(129, 140, 248, .18);
-  border: 1px solid rgba(129, 140, 248, .4);
-  color: #c7d2fe;
-  font-size: 12px;
-  font-weight: 700;
-}
-.brand-foot { position: relative; z-index: 1; font-size: 12px; color: #7c80a8; }
 
 .login-panel {
   display: flex;
@@ -776,10 +794,9 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 
 @media (max-width: 1024px) {
   .login-shell { grid-template-columns: 1fr; }
-  .login-brand { padding: 40px 32px; gap: 28px; }
-  .brand-copy h1 { font-size: 28px; }
-  .brand-points { display: none; }
-  .brand-foot { display: none; }
+  .login-brand { padding: 40px 32px; }
+  .brand-core h1 { font-size: 30px; }
+  .brand-emblem { width: 76px; height: 76px; margin-bottom: 20px; }
   .admin-layout { grid-template-columns: 1fr; }
   .sidebar {
     position: static;
