@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>红果果商会</title>
+<link rel="preload" as="image" href="hero.webp" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -28,7 +29,10 @@
 
     <div class="brand-core">
       <h1>红果果商会</h1>
-      <img class="brand-hero" src="hero.png" alt="红果果商会" />
+      <picture>
+        <source srcset="hero.webp" type="image/webp" />
+        <img class="brand-hero" src="hero.png" alt="红果果商会" />
+      </picture>
     </div>
   </section>
 
