@@ -196,7 +196,7 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 52px 56px 0;
+  padding: 28px 56px 0;
   color: #e9ecf4;
   background:
     radial-gradient(720px 520px at 50% 78%, rgba(255, 76, 76, .22), transparent 62%),
