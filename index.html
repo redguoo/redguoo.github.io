@@ -11,20 +11,49 @@
 <!-- ============ 登录页 ============ -->
 <div id="login-view" class="login-shell">
   <section class="login-brand">
-    <div class="brand-mark">
-      <span class="brand-logo">红</span>
-      <span class="brand-name">红果果商会</span>
-    </div>
-    <div class="brand-copy">
+    <svg class="brand-radar" viewBox="0 0 600 600" aria-hidden="true">
+      <circle cx="300" cy="300" r="120" fill="none" stroke="rgba(255,255,255,.10)" />
+      <circle cx="300" cy="300" r="200" fill="none" stroke="rgba(255,255,255,.08)" />
+      <circle cx="300" cy="300" r="280" fill="none" stroke="rgba(255,255,255,.06)" />
+      <line x1="300" y1="8" x2="300" y2="592" stroke="rgba(255,255,255,.07)" />
+      <line x1="8" y1="300" x2="592" y2="300" stroke="rgba(255,255,255,.07)" />
+      <g stroke="#ff5a5a" stroke-width="3" stroke-linecap="round" opacity=".65">
+        <line x1="300" y1="148" x2="300" y2="212" />
+        <line x1="300" y1="388" x2="300" y2="452" />
+        <line x1="148" y1="300" x2="212" y2="300" />
+        <line x1="388" y1="300" x2="452" y2="300" />
+      </g>
+      <circle cx="300" cy="300" r="4" fill="#ff5a5a" opacity=".8" />
+    </svg>
+
+    <div class="brand-core">
+      <div class="brand-emblem">
+        <svg viewBox="0 0 96 96" aria-hidden="true">
+          <defs>
+            <linearGradient id="emblemPlate" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2b313c" />
+              <stop offset=".55" stop-color="#141821" />
+              <stop offset="1" stop-color="#0a0d13" />
+            </linearGradient>
+            <linearGradient id="emblemEdge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff7a7a" />
+              <stop offset="1" stop-color="#a81422" />
+            </linearGradient>
+          </defs>
+          <path d="M48 3 88 25.5v45L48 93 8 70.5v-45z" fill="url(#emblemPlate)" stroke="rgba(255,255,255,.18)" stroke-width="1" />
+          <path d="M48 12 80 30.5v35L48 84 16 65.5v-35z" fill="none" stroke="url(#emblemEdge)" stroke-width="1.6" opacity=".9" />
+          <g stroke="#ffe2e2" stroke-width="2.4" stroke-linecap="round">
+            <line x1="48" y1="29" x2="48" y2="40" />
+            <line x1="48" y1="56" x2="48" y2="67" />
+            <line x1="29" y1="48" x2="40" y2="48" />
+            <line x1="56" y1="48" x2="67" y2="48" />
+          </g>
+          <circle cx="48" cy="48" r="3.4" fill="#ff5a5a" />
+        </svg>
+      </div>
       <h1>红果果商会</h1>
-      <p>按等级分发的内部通知系统。管理员发布消息时勾选可见等级，成员用手机号登录后只会看到与自己等级匹配的内容。</p>
-      <ul class="brand-points">
-        <li><span class="tick">1</span>服务端按等级过滤，前端无法绕过</li>
-        <li><span class="tick">2</span>手机号即账号，无需记住密码</li>
-        <li><span class="tick">3</span>置顶、搜索、已读状态一应俱全</li>
-      </ul>
+      <p class="brand-tag">RED FRUIT COMMERCE</p>
     </div>
-    <p class="brand-foot">红果果商会 · 内部系统，请勿对外分享访问地址</p>
   </section>
 
   <section class="login-panel">
