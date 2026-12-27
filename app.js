@@ -361,13 +361,14 @@ function openMessage(m) {
     saveReadSet();
     renderMember();
   }
-  openModal(`
+  const mask = openModal(`
     <div class="modal-head">
       <h3>${esc(m.title)}</h3>
       <button class="modal-close" data-close type="button">✕</button>
     </div>
     <div class="modal-body">
       <div class="msg-sheet">
+        <div class="wm-layer" data-wm></div>
         <div class="msg-meta">
           ${(m.levels || []).map((id) => `<span class="level-tag" data-level="${id}">${esc(levelName(id))}</span>`).join('')}
           <span class="dot-sep">·</span>
