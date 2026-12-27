@@ -25,6 +25,9 @@ const API_BASE = /\.github\.io$/.test(location.hostname)
   ? 'https://bcawvmqfwvtvjcemrxdq.supabase.co/functions/v1/app/'
   : '';
 
+// 页面一打开就唤醒云函数，用户点登录时就不必再等冷启动
+if (API_BASE) fetch(API_BASE + 'api/health').catch(() => {});
+
 /* ---------------------------------- 工具 ---------------------------------- */
 
 function esc(str) {
