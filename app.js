@@ -381,7 +381,68 @@ function openMessage(m) {
       <button class="btn btn-ghost" data-close type="button">关闭</button>
     </div>
   `);
+  paintWatermark(mask.querySelector('[data-wm]'));
   $$('[data-close]').forEach((b) => b.addEventListener('click', closeModal));
+}
+
+// 斜向水印：先量出文字真实尺寸，再按纸面可用空间排布，保证每个网址都完整显示
+function paintWatermark(layer) {
+  if (!layer) return;
+  const sheet = layer.parentElement;
+  layer.innerHTML = '';
+
+  const probe = document.createElement('span');
+  probe.className = 'wm-mark';
+  probe.textContent = 'redguoo.github.io';
+  probe.style.visibility = 'hidden';
+  layer.appendChild(probe);
+
+  const width = sheet.clientWidth;
+  const height = Math.max(sheet.clientHeight, sheet.scrollHeight);
+  if (!width || !height) { probe.remove(); return; }
+
+  let box = probe.getBoundingClientRect();
+  let small = false;
+  if (box.width > width - 24) {
+    small = true;
+    probe.style.fontSize = '11px';
+    box = probe.getBoundingClientRect();
+  }
+  const markW = box.width;
+  const markH = box.height;
+  probe.remove();
+  if (!markW) return;
+
+  const padX = 10;
+  const padY = 8;
+  const gapY = 26;
+  const usable = width - markW - padX * 2;
+  const cols = Math.max(1, Math.floor(usable / (markW + 24)) + 1);
+  const stepX = cols > 1 ? usable / (cols - 1) : 0;
+
+  const frag = document.createDocumentFragment();
+  for (let y = padY + markH / 2; y + markH / 2 <= height + 0.5; y += markH + gapY) {
+    for (let i = 0; i < cols; i++) {
+      const mark = document.createElement('span');
+      mark.className = 'wm-mark';
+      mark.textContent = 'redguoo.github.io';
+      if (small) mark.style.fontSize = '11px';
+      mark.style.left = (padX + markW / 2 + i * stepX) + 'px';
+      mark.style.top = y + 'px';
+      frag.appendChild(mark);
+    }
+  }
+  // 纸面太矮时至少放一条居中水印
+  if (!frag.childNodes.length) {
+    const mark = document.createElement('span');
+    mark.className = 'wm-mark';
+    mark.textContent = 'redguoo.github.io';
+    if (small) mark.style.fontSize = '11px';
+    mark.style.left = (padX + markW / 2) + 'px';
+    mark.style.top = Math.max(markH / 2, height / 2) + 'px';
+    frag.appendChild(mark);
+  }
+  layer.appendChild(frag);
 }
 
 /* --------------------------------- 管理员视图 ------------------------------- */
