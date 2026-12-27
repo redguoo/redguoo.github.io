@@ -297,7 +297,7 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 }
 .seg.active { background: #fff; color: var(--ink); box-shadow: var(--shadow-sm); }
 
-.login-card h2 { font-size: 24px; letter-spacing: -.3px; }
+.login-card h2 { font-size: 24px; letter-spacing: -.3px; margin-bottom: 24px; }
 .login-sub { margin-top: 6px; margin-bottom: 26px; color: var(--muted); font-size: 14px; }
 
 .form-error {
