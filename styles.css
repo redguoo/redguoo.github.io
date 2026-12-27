@@ -194,9 +194,9 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 .login-brand {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  padding: 48px 56px;
+  padding: 52px 56px 44px;
   color: #e9ecf4;
   background:
     radial-gradient(760px 520px at 24% 16%, rgba(255, 74, 74, .18), transparent 62%),
@@ -233,12 +233,20 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
   pointer-events: none;
 }
 
-.brand-core { position: relative; z-index: 1; text-align: center; }
+.brand-core {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
 .brand-hero {
   display: block;
   width: min(74%, 320px);
-  max-height: 50vh;
-  margin: 0 auto 20px;
+  max-height: 54vh;
+  margin: auto 0;
   filter: drop-shadow(0 28px 48px rgba(0, 0, 0, .6)) drop-shadow(0 0 34px rgba(255, 82, 82, .16));
 }
 .brand-core h1 {
@@ -247,14 +255,6 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
   letter-spacing: .16em;
   text-indent: .16em;
   color: #fff;
-}
-.brand-tag {
-  margin-top: 16px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .42em;
-  text-indent: .42em;
-  color: rgba(255,255,255,.42);
 }
 
 .brand-logo {
@@ -797,9 +797,9 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 
 @media (max-width: 1024px) {
   .login-shell { grid-template-columns: 1fr; }
-  .login-brand { padding: 40px 32px; }
+  .login-brand { padding: 36px 24px 28px; }
   .brand-core h1 { font-size: 30px; }
-  .brand-hero { width: min(58%, 230px); max-height: 34vh; margin-bottom: 16px; }
+  .brand-hero { width: min(58%, 230px); max-height: 40vh; }
   .admin-layout { grid-template-columns: 1fr; }
   .sidebar {
     position: static;
