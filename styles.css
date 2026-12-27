@@ -779,6 +779,23 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
   vertical-align: middle;
 }
 
+.msg-sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* 消息正文水印：斜向平铺站点地址，截图也会带上 */
+.msg-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='150'%3E%3Ctext%20x='120'%20y='75'%20fill='rgba(185,28,28,0.13)'%20font-family='system-ui,-apple-system,Segoe%20UI,sans-serif'%20font-size='13'%20font-weight='700'%20letter-spacing='0.5'%20text-anchor='middle'%20transform='rotate(-24%20120%2075)'%3Eredguoo.github.io%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 150px;
+}
+
 .bulk-area {
   width: 100%;  padding: 12px 14px;
   border: 1px solid var(--line);
