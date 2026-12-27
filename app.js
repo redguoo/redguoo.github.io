@@ -367,12 +367,14 @@ function openMessage(m) {
       <button class="modal-close" data-close type="button">✕</button>
     </div>
     <div class="modal-body">
-      <div class="msg-meta">
-        ${(m.levels || []).map((id) => `<span class="level-tag" data-level="${id}">${esc(levelName(id))}</span>`).join('')}
-        <span class="dot-sep">·</span>
-        <span>发布于 ${new Date(m.createdAt).toLocaleString('zh-CN')}</span>
+      <div class="msg-sheet">
+        <div class="msg-meta">
+          ${(m.levels || []).map((id) => `<span class="level-tag" data-level="${id}">${esc(levelName(id))}</span>`).join('')}
+          <span class="dot-sep">·</span>
+          <span>发布于 ${new Date(m.createdAt).toLocaleString('zh-CN')}</span>
+        </div>
+        <div class="modal-text">${esc(m.content)}</div>
       </div>
-      <div class="modal-text">${esc(m.content)}</div>
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" data-close type="button">关闭</button>
