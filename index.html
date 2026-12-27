@@ -22,14 +22,8 @@
 
   <section class="login-panel">
     <div class="login-card">
-      <div class="segmented" id="login-tabs">
-        <button class="seg active" data-mode="employee" type="button">成员登录</button>
-        <button class="seg" data-mode="admin" type="button">管理员登录</button>
-        <button class="seg" data-mode="register" type="button">注册账号</button>
-      </div>
-
-      <h2 id="login-title">成员登录</h2>
-      <p class="login-sub" id="login-sub">手机号 + 密码登录，首次登录请按提示修改初始密码</p>
+      <h2>登录</h2>
+      <p class="login-sub">手机号 + 密码。没注册过的手机号，首次登录会自动创建账号（默认 plus 等级，等级由管理员调整）。</p>
 
       <form id="login-form" autocomplete="off">
         <label class="field">
@@ -38,38 +32,13 @@
                  placeholder="请输入 11 位手机号" />
         </label>
 
-        <label class="field" id="password-field">
-          <span id="password-label">密码</span>
-          <input id="login-password" name="password" type="password" placeholder="初始密码为手机号后 6 位" />
+        <label class="field">
+          <span>密码</span>
+          <input id="login-password" name="password" type="password" placeholder="首次登录请设置至少 6 位密码" />
         </label>
 
         <p class="form-error" id="login-error" hidden></p>
-        <button class="btn btn-primary btn-block" type="submit" id="login-submit">进入平台</button>
-      </form>
-
-      <form id="register-form" hidden autocomplete="off">
-        <label class="field">
-          <span>姓名</span>
-          <input id="reg-name" type="text" maxlength="20" placeholder="请输入真实姓名" />
-        </label>
-
-        <label class="field">
-          <span>手机号</span>
-          <input id="reg-phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" />
-        </label>
-
-        <label class="field">
-          <span>设置密码</span>
-          <input id="reg-password" type="password" placeholder="至少 6 位字符" />
-        </label>
-
-        <label class="field">
-          <span>确认密码</span>
-          <input id="reg-password2" type="password" placeholder="再次输入密码" />
-        </label>
-
-        <p class="form-error" id="reg-error" hidden></p>
-        <button class="btn btn-primary btn-block" type="submit" id="register-submit">注册并进入</button>
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">登录</button>
       </form>
     </div>
   </section>
