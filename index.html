@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>内部消息平台</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ 登录页 ============ -->
+<div id="login-view" class="login-shell">
+  <section class="login-brand">
+    <div class="brand-mark">
+      <span class="brand-logo">内</span>
+      <span class="brand-name">内部消息平台</span>
+    </div>
+    <div class="brand-copy">
+      <h1>按等级分发的<br />内部通知系统</h1>
+      <p>管理员发布消息时勾选可见等级，成员用手机号登录后只会看到与自己等级匹配的内容。</p>
+      <ul class="brand-points">
+        <li><span class="tick">1</span>服务端按等级过滤，前端无法绕过</li>
+        <li><span class="tick">2</span>手机号即账号，无需记住密码</li>
+        <li><span class="tick">3</span>置顶、搜索、已读状态一应俱全</li>
+      </ul>
+    </div>
+    <p class="brand-foot">内部系统 · 请勿对外分享访问地址</p>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <div class="segmented" id="login-tabs">
+        <button class="seg active" data-mode="employee" type="button">成员登录</button>
+        <button class="seg" data-mode="admin" type="button">管理员登录</button>
+        <button class="seg" data-mode="register" type="button">注册账号</button>
+      </div>
+
+      <h2 id="login-title">成员登录</h2>
+      <p class="login-sub" id="login-sub">手机号 + 密码登录，首次登录请按提示修改初始密码</p>
+
+      <form id="login-form" autocomplete="off">
+        <label class="field">
+          <span>手机号</span>
+          <input id="login-phone" name="phone" type="tel" inputmode="numeric" maxlength="11"
+                 placeholder="请输入 11 位手机号" />
+        </label>
+
+        <label class="field" id="password-field">
+          <span id="password-label">密码</span>
+          <input id="login-password" name="password" type="password" placeholder="初始密码为手机号后 6 位" />
+        </label>
+
+        <p class="form-error" id="login-error" hidden></p>
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">进入平台</button>
+      </form>
+
+      <form id="register-form" hidden autocomplete="off">
+        <label class="field">
+          <span>姓名</span>
+          <input id="reg-name" type="text" maxlength="20" placeholder="请输入真实姓名" />
+        </label>
+
+        <label class="field">
+          <span>手机号</span>
+          <input id="reg-phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" />
+        </label>
+
+        <label class="field">
+          <span>设置密码</span>
+          <input id="reg-password" type="password" placeholder="至少 6 位字符" />
+        </label>
+
+        <label class="field">
+          <span>确认密码</span>
+          <input id="reg-password2" type="password" placeholder="再次输入密码" />
+        </label>
+
+        <p class="form-error" id="reg-error" hidden></p>
+        <button class="btn btn-primary btn-block" type="submit" id="register-submit">注册并进入</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 应用主体 ============ -->
+<div id="app-view" hidden>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-logo small">内</span>
+      <span class="topbar-title">内部消息平台</span>
+      <span class="role-chip" id="role-chip"></span>
+    </div>
+    <div class="topbar-right">
+      <div class="user-chip">
+        <span class="avatar" id="user-avatar"></span>
+        <span class="user-meta">
+          <strong id="user-name"></strong>
+          <small id="user-sub"></small>
+        </span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="change-pwd-btn" type="button">修改密码</button>
+      <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">退出</button>
+    </div>
+  </header>
+
+  <!-- 成员视图 -->
+  <main id="member-view" class="member-main" hidden>
+    <section class="welcome-card">
+      <div>
+        <p class="welcome-hello">欢迎回来</p>
+        <h2 id="welcome-name">—</h2>
+        <p class="welcome-desc" id="welcome-desc"></p>
+      </div>
+      <div class="welcome-stats">
+        <div class="wstat"><strong id="stat-visible">0</strong><span>可查看消息</span></div>
+        <div class="wstat"><strong id="stat-unread">0</strong><span>未读</span></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="member-search" type="search" placeholder="搜索消息标题或内容" />
+      </div>
+      <span class="toolbar-hint" id="member-hint"></span>
+    </div>
+
+    <div id="member-list" class="msg-list"></div>
+  </main>
+
+  <!-- 管理员视图 -->
+  <div id="admin-view" class="admin-layout" hidden>
+    <aside class="sidebar">
+      <p class="sidebar-label">工作台</p>
+      <button class="nav-item active" data-panel="publish" type="button"><span>✎</span>发布消息</button>
+      <button class="nav-item" data-panel="messages" type="button"><span>☰</span>消息管理</button>
+      <button class="nav-item" data-panel="users" type="button"><span>☷</span>人员管理</button>
+      <div class="sidebar-stats">
+        <div><strong id="side-users">0</strong><span>在册成员</span></div>
+        <div><strong id="side-msgs">0</strong><span>消息总数</span></div>
+      </div>
+    </aside>
+
+    <section class="admin-main">
+      <!-- 发布 -->
+      <div class="panel active" data-panel="publish">
+        <div class="panel-head">
+          <h2>发布消息</h2>
+          <p>勾选可见等级，只有这些等级的成员登录后才能看到该消息。</p>
+        </div>
+        <form id="publish-form" class="card form-card" autocomplete="off">
+          <label class="field">
+            <span>消息标题</span>
+            <input id="msg-title" type="text" maxlength="120" placeholder="例如：第四季度目标调整说明" />
+          </label>
+
+          <label class="field">
+            <span>消息正文</span>
+            <textarea id="msg-content" rows="10" placeholder="填写消息内容，支持换行"></textarea>
+          </label>
+
+          <div class="field">
+            <span>可见等级</span>
+            <div class="level-grid" id="level-grid"></div>
+          </div>
+
+          <label class="switch-row">
+            <input type="checkbox" id="msg-pinned" />
+            <span class="switch"></span>
+            <span>置顶显示</span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">发布消息</button>
+            <button class="btn btn-ghost" type="reset">清空</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 消息管理 -->
+      <div class="panel" data-panel="messages">
+        <div class="panel-head">
+          <h2>消息管理</h2>
+          <p>查看已发布消息的可见范围，可置顶或删除。</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="admin-search" type="search" placeholder="搜索消息" />
+          </div>
+        </div>
+        <div id="admin-msg-list" class="msg-list"></div>
+      </div>
+
+      <!-- 人员管理 -->
+      <div class="panel" data-panel="users">
+        <div class="panel-head row">
+          <div>
+            <h2>人员管理</h2>
+            <p>共 <strong id="users-total">0</strong> 人，待修改初始密码 <strong id="pending-pwd">0</strong> 人。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" id="bulk-user-btn" type="button">批量导入</button>
+            <button class="btn btn-primary" id="add-user-btn" type="button">+ 新增成员</button>
+          </div>
+        </div>
+
+        <div class="level-summary" id="level-summary"></div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="user-search" type="search" placeholder="搜索姓名、手机号或部门" />
+          </div>
+          <select id="user-level-filter" class="select">
+            <option value="">全部等级</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>姓名</th><th>手机号</th><th>等级</th><th>部门</th><th class="ta-right">操作</th></tr>
+            </thead>
+            <tbody id="user-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
